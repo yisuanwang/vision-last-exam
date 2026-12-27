@@ -1,0 +1,39 @@
+schema_version = "1.4"
+artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
+
+[task]
+name = "vle/phys-bedload-gates-001"
+version = "0.1.0"
+description = "Reconstruct time and elevation at four missing optical gates in bedload transport"
+keywords = ["vle", "real-video", "flume", "particle-tracking", "gate-crossings"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+capability = "II. Hyper-Capacity"
+modality = "silent_video"
+source_platform = "zenodo"
+source_id = "10.5281/zenodo.14624102"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "1018x100"
+video_fps = 26
+video_duration_sec = 23.846154
+reward_rule = "Binary, 1 iff: All 92 interpolated crossings within 0.40 frames and 2 pixels in y, inclusive. Otherwise 0."
+
+[agent]
+timeout_sec = 5400
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 180
+environment_mode = "shared"
+user = "root"
