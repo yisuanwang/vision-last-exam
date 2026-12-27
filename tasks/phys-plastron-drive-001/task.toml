@@ -1,0 +1,39 @@
+schema_version = "1.4"
+artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
+
+[task]
+name = "vle/phys-plastron-drive-001"
+version = "0.1.0"
+description = "Match high-speed capillary waves on submerged air films to their drive and surface records"
+keywords = ["vle", "laboratory", "plastron", "frequency", "high-speed-imaging"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+capability = "III. Super-Decoding"
+modality = "silent_video"
+source_platform = "zenodo"
+source_id = "10.5281/zenodo.14393997"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "256x144"
+video_fps = 30
+video_duration_sec = 48.400000
+reward_rule = "1 iff the 12 run-to-register IDs are exactly correct as a permutation, otherwise 0."
+
+[agent]
+timeout_sec = 5400
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

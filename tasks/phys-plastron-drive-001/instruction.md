@@ -1,0 +1,7 @@
+Which water waves were driven at the same frequency on different surfaces? Reunite the recordings with the instrument register.
+
+`/workspace/waves.avi` shows twelve high-speed experiments on submerged micropillar arrays. The air film over the pillars supports capillary waves. Each burst is 121 consecutive exposures with no separators: the first is frames 0–120, the second 121–241, and so on. Acquisition was at 159,091 frames/s; 30 fps is slow playback only.
+
+`/workspace/register.json` is a shuffled list of twelve `[pillar spacing in micrometres, amplitude modulation frequency in Hz]` records. Both arrays were imaged at the same magnification. The smaller-spacing sample has the denser pillar pattern. Each exposure is contrast-normalized into four equally populated grey levels. The optical response is not a direct height trace: opposite slopes can produce similar intensity excursions, so the optical signal can contain a strong second harmonic. The register refers to modulation, not the ultrasound carrier. The burst includes a transient and the field need not brighten in phase.
+
+Write `/workspace/answer.json` with the sole key `runs`: an array of the register row IDs in video order. Number rows from 1 at the top. Use each ID exactly once. Only a complete exact match passes. Use a regular UTF-8 JSON file up to 64 KiB, no duplicate keys, and integers only (no booleans, floats or strings).
